@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventario de Instrumentos Musicales</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: url('img/liquid-background.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+    .glass-container {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.2);
+    }
+
+    
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .header h1 {
+      font-weight: bold;
+      margin-bottom: 15px;
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, #0d6efd, #00c3ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+    .logo {
+      width: 25%; /* tamaño corregido */
+      max-width: 400%;
+    }
+
+    
+    .form-control {
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      border-radius: 12px;
+      color: #000;
+    }
+
+    
+    .inventario-header {
+      display: grid;
+      grid-template-columns: 60px 150px 150px 200px 120px 100px;
+      gap: 10px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+      color: #000;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .inventario-item {
+      display: grid;
+      grid-template-columns: 60px 150px 150px 200px 120px 100px auto;
+      gap: 10px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      color: #000;
+    }
+
+        /* Botones de acción */
+    .btn-accion {
+      background: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 14px;
+      font-weight: bold;
+    }
+    .btn-accion:hover {
+      background: #0056b3;
+    }
+
+    .acciones {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filtros-box {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 8px;
+      padding: 5px 10px;
+    }
+    .filtros-box span {
+      font-weight: bold;
+      margin-right: 8px;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-4 glass-container">
+    <div class="header">
+      <h1>Inventario de Instrumentos Musicales</h1>
+      <img src="img/Live-Music-Logo.png" alt="Logo Live Music" class="logo">
+    </div>
+    <div id="alert-container"></div>
+
+    <!-- Crear instrumento -->
+    <section id="crear" class="mb-4">
+      <h3 class="h4 text-white">Agregar Instrumento</h3>
+      <form id="form-crear" class="row g-3">
+        <div class="col-md-6">
+          <input type="text" id="instrumento" class="form-control" placeholder="Instrumento (ej. Guitarra)" required />
+        </div>
+        <div class="col-md-6">
+          <input type="text" id="marca" class="form-control" placeholder="Marca" required />
+        </div>
+        <div class="col-md-6">
+          <input type="text" id="modelo" class="form-control" placeholder="Modelo" required />
+        </div>
+        <div class="col-md-3">
+          <input type="number" id="precio" class="form-control" placeholder="Precio (Q)" min="1" required />
+        </div>
+        <div class="col-md-3">
+          <input type="number" id="cantidad" class="form-control" placeholder="Cantidad en stock" min="1" required />
+        </div>
+        <div class="col-12">
+          <button type="submit" class="btn btn-success">Agregar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Inventario Actual -->
+    <section id="listar">
+      <h3 class="h4 text-white">Inventario Actual</h3>
+      <div class="d-flex justify-content-between mb-3">
+        <button id="btn-listar" class="btn btn-primary">Refrescar lista</button>
+        <div class="filtros-box">
+          <span>Filtros:</span>
+          <select id="filtro" class="form-select form-select-sm w-auto">
+            <option value="">Todos</option>
+            <option value="Guitarra">Guitarras</option>
+            <option value="Teclado">Teclados</option>
+            <option value="Percusion">Percusiones</option>
+            <option value="Bajo">Bajos</option>
+            <option value="Viento">Vientos</option>
+            <option value="Sintetizador">Sintetizadores</option>
+            <option value="Microfono">Micrófonos</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="inventario-header">
+        <div>ID</div>
+        <div>Instrumento</div>
+        <div>Marca</div>
+        <div>Modelo</div>
+        <div>Precio</div>
+        <div>Stock</div>
+      </div>
+      <div id="inventario-container"></div>
+    </section>
+  </div>
+
+  <!-- Modal para Ver/Editar -->
+  <div class="modal fade" id="modal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 id="modal-title" class="modal-title"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="modal-ver"></div>
+          <form id="form-editar" style="display:none;">
+            <input type="hidden" id="edit-id">
+            <div class="mb-2">
+              <input type="text" id="edit-instrumento" class="form-control" placeholder="Instrumento">
+            </div>
+            <div class="mb-2">
+              <input type="text" id="edit-marca" class="form-control" placeholder="Marca">
+            </div>
+            <div class="mb-2">
+              <input type="text" id="edit-modelo" class="form-control" placeholder="Modelo">
+            </div>
+            <div class="mb-2">
+              <input type="number" id="edit-precio" class="form-control" placeholder="Precio">
+            </div>
+            <div class="mb-2">
+              <input type="number" id="edit-cantidad" class="form-control" placeholder="Cantidad">
+            </div>
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+  const API = 'http://localhost:8080';
+  const formatoQ = new Intl.NumberFormat('es-GT', { style: 'currency', currency: 'GTQ' });
+
+  function mostrarMensaje(texto, tipo="success") {
+    document.getElementById('alert-container').innerHTML = `
+      <div class="alert alert-${tipo} alert-dismissible fade show" role="alert">
+        ${texto}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>`;
+  }
+
+  // Nuevo bloque: registrar instrumento
+  document.getElementById('form-crear').addEventListener('submit', async e => {
+    e.preventDefault();
+    const data = {
+      instrumento: document.getElementById('instrumento').value,
+      marca: document.getElementById('marca').value,
+      modelo: document.getElementById('modelo').value,
+      precio: parseFloat(document.getElementById('precio').value),
+      cantidad: parseInt(document.getElementById('cantidad').value)
+    };
+    try {
+      const resp = await fetch(`${API}/instrumento`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (resp.ok) {
+        mostrarMensaje('Instrumento agregado correctamente');
+        document.getElementById('form-crear').reset();
+        listarInstrumentos();
+      } else {
+        mostrarMensaje('Error al agregar instrumento', 'danger');
+      }
+    } catch {
+      mostrarMensaje('Error de conexión con el servidor', 'danger');
+    }
+  });
+
+  document.getElementById('btn-listar').addEventListener('click', listarInstrumentos);
+  document.getElementById('filtro').addEventListener('change', listarInstrumentos);
+
+  async function listarInstrumentos() {
+    try {
+      const resp = await fetch(`${API}/instrumentos`);
+      if (!resp.ok) return mostrarMensaje('No se pudo obtener el inventario', 'danger');
+      const lista = await resp.json();
+
+      const filtro = document.getElementById('filtro').value;
+      const filtrados = filtro ? lista.filter(i => i.instrumento.toLowerCase().includes(filtro.toLowerCase())) : lista;
+
+      const container = document.getElementById('inventario-container');
+      container.innerHTML = '';
+      filtrados.forEach(i => {
+        const item = document.createElement('div');
+        item.className = 'inventario-item';
+        item.innerHTML = `
+          <div>${i.id}</div>
+          <div>${i.instrumento}</div>
+          <div>${i.marca}</div>
+          <div>${i.modelo}</div>
+          <div>${formatoQ.format(i.precio)}</div>
+          <div>${i.cantidad}</div>
+          <div class="acciones">
+            <button class="btn-accion btn-sm">Ver</button>
+            <button class="btn-accion btn-sm">Editar</button>
+            <button class="btn-accion btn-sm">Eliminar</button>
+          </div>
+        `;
+        const botones = item.querySelectorAll('.btn-accion');
+        botones[0].onclick = () => ver(i.id);
+        botones[1].onclick = () => editar(i.id);
+        botones[2].onclick = () => eliminar(i.id);
+        container.prepend(item);
+      });
+    } catch {
+      mostrarMensaje('Error de conexión con el servidor', 'danger');
+    }
+  }
+
+  // Ver instrumento
+  window.ver = async id => {
+    const resp = await fetch(`${API}/instrumento/${id}`);
+    if (resp.ok) {
+      const i = await resp.json();
+      abrirModal('Ver Instrumento');
+      document.getElementById('form-editar').style.display = 'none';
+      document.getElementById('modal-ver').innerHTML = `
+        <p><b>Instrumento:</b> ${i.instrumento}</p>
+        <p><b>Marca:</b> ${i.marca}</p>
+        <p><b>Modelo:</b> ${i.modelo}</p>
+        <p><b>Precio:</b> ${formatoQ.format(i.precio)}</p>
+        <p><b>Stock:</b> ${i.cantidad}</p>
+      `;
+    } else {
+      mostrarMensaje('Instrumento no encontrado', 'danger');
+    }
+  };
+
+  // Editar instrumento
+  window.editar = async id => {
+    const respGet = await fetch(`${API}/instrumento/${id}`);
+    if (!respGet.ok) return mostrarMensaje('No se pudo obtener datos', 'danger');
+    const i = await respGet.json();
+    abrirModal('Editar Instrumento');
+    document.getElementById('form-editar').style.display = 'block';
+    document.getElementById('modal-ver').innerHTML = '';
+    document.getElementById('edit-id').value = i.id;
+    document.getElementById('edit-instrumento').value = i.instrumento;
+    document.getElementById('edit-marca').value = i.marca;
+    document.getElementById('edit-modelo').value = i.modelo;
+    document.getElementById('edit-precio').value = i.precio;
+    document.getElementById('edit-cantidad').value = i.cantidad;
+  };
+
+  // Guardar cambios
+  document.getElementById('form-editar').addEventListener('submit', async e => {
+    e.preventDefault();
+    const id = document.getElementById('edit-id').value;
+    const data = {
+      instrumento: document.getElementById('edit-instrumento').value,
+      marca: document.getElementById('edit-marca').value,
+      modelo: document.getElementById('edit-modelo').value,
+      precio: parseFloat(document.getElementById('edit-precio').value),
+      cantidad: parseInt(document.getElementById('edit-cantidad').value)
+    };
+    const respPut = await fetch(`${API}/instrumento/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if (respPut.ok) {
+      mostrarMensaje('Instrumento actualizado');
+      cerrarModal();
+      listarInstrumentos();
+    } else {
+      mostrarMensaje('Error al actualizar', 'danger');
+    }
+  });
+
+  // Eliminar instrumento
+  window.eliminar = async id => {
+    if (!confirm('¿Seguro que desea eliminar el instrumento?')) return;
+    const resp = await fetch(`${API}/instrumento/${id}`, { method: 'DELETE' });
+    if (resp.ok) {
+      mostrarMensaje('Instrumento eliminado');
+      listarInstrumentos();
+    } else {
+      mostrarMensaje('Error al eliminar', 'danger');
+    }
+  };
+
+  // Modal
+  function abrirModal(titulo) {
+    document.getElementById('modal-title').innerText = titulo;
+    const modal = new bootstrap.Modal(document.getElementById('modal'), {
+      backdrop: 'static',
+      keyboard: true
+    });
+    modal.show();
+  }
+  function cerrarModal() {
+    const modalElement = document.getElementById('modal');
+    const modalInstance = bootstrap.Modal.getInstance(modalElement);
+    if (modalInstance) modalInstance.hide();
+    document.getElementById('form-editar').reset();
+    document.getElementById('modal-ver').innerHTML = '';
+  }
+
+  //mostrar todos los productos
+  listarInstrumentos();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

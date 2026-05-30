@@ -1,0 +1,98 @@
+[
+    {
+        "id": 10,
+        "instrumento": "Guitarra",
+        "marca": "Gibson",
+        "modelo": "Les Paul Standard",
+        "precio": 10000.0,
+        "cantidad": 3
+    },
+    {
+        "id": 11,
+        "instrumento": "Guitarra",
+        "marca": "Taylor",
+        "modelo": "GSmini-e",
+        "precio": 8000.0,
+        "cantidad": 3
+    },
+    {
+        "id": 12,
+        "instrumento": "Guitarra",
+        "marca": "Taylor",
+        "modelo": "Baby BT2",
+        "precio": 3500.0,
+        "cantidad": 5
+    },
+    {
+        "id": 13,
+        "instrumento": "Guitarra",
+        "marca": "Taylor",
+        "modelo": "214ce Plus",
+        "precio": 14000.0,
+        "cantidad": 1
+    },
+    {
+        "id": 14,
+        "instrumento": "Guitarra",
+        "marca": "Fender",
+        "modelo": "Stratocaster Standard",
+        "precio": 8500.0,
+        "cantidad": 7
+    },
+    {
+        "id": 15,
+        "instrumento": "Guitarra",
+        "marca": "Fender",
+        "modelo": "Custom Telecaster Vintera III ´60s",
+        "precio": 25.0,
+        "cantidad": 1
+    },
+    {
+        "id": 16,
+        "instrumento": "Guitarra",
+        "marca": "Fender",
+        "modelo": "American Proffesional Classic Telecaster",
+        "precio": 15000.0,
+        "cantidad": 2
+    },
+    {
+        "id": 17,
+        "instrumento": "Teclado",
+        "marca": "Yamaha",
+        "modelo": "MX88",
+        "precio": 13000.0,
+        "cantidad": 3
+    },
+    {
+        "id": 18,
+        "instrumento": "Teclado",
+        "marca": "Yamaha",
+        "modelo": "SX600",
+        "precio": 7400.0,
+        "cantidad": 5
+    },
+    {
+        "id": 19,
+        "instrumento": "Teclado",
+        "marca": "Yamaha",
+        "modelo": "MODX8",
+        "precio": 20000.0,
+        "cantidad": 1
+    },
+    {
+        "id": 20,
+        "instrumento": "Bajo",
+        "marca": "Fender",
+        "modelo": "Jazz Bass MX",
+        "precio": 5500.0,
+        "cantidad": 6
+    },
+    {
+        "id": 21,
+        "instrumento": "Bajo",
+        "marca": "Marcus Miller",
+        "modelo": "SIRE",
+        "precio": 8500.0,
+        "cantidad": 6
+    }
+]

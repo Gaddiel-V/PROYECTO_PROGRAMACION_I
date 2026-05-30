@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "titulo": "Cien años de Soledad",
+        "autor": "Gabriel García Márquez",
+        "genero": "Realismo mágico, Novela",
+        "anio": 1967
+    },
+    {
+        "id": 2,
+        "titulo": "Don Quijote de la Mancha",
+        "autor": "Miguel de Cervantes",
+        "genero": "Novela de caballería, Satírica",
+        "anio": 1605
+    },
+    {
+        "id": 3,
+        "titulo": "La sombra del viento",
+        "autor": "Carlos Ruiz Zafón",
+        "genero": "Misterio, Novela Histórica",
+        "anio": 2001
+    }
+]
